@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/avatar";
 import userFalback from "../../../assets/images/user-falback.png";
 import { Button } from "@/components/ui/button";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,7 +17,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/components/shared/utils/context/AuthContext";
 const Header = () => {
+  const { logout, user } = useAuth();
   return (
     <>
       <div className="flex justify-between shadow-sm items-center bg-white z-9 max-h-20 min-h-20 py-4 px-6 border border-solid border-b-gray-200 sticky h-full w-full ">
@@ -59,7 +62,9 @@ const Header = () => {
                         </Avatar>
                       </div>
                       <div className="text-start ml-3">
-                        <p className="text-gray-800">{"Kevin Kanta"}</p>
+                        <p className="text-gray-800">
+                          {user?.email ?? "Kevin Kanta"}
+                        </p>
                         <p className="text-gray-500 text-[12px]">{"Master"}</p>
                       </div>
                     </Button>
@@ -79,7 +84,10 @@ const Header = () => {
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup className="rounded-md p-0 hover:rounded-sm bg-gray-200">
-                    <DropdownMenuItem className="text-gray-400 hover:rounded-sm">
+                    <DropdownMenuItem
+                      onClick={logout}
+                      className="text-gray-400 hover:rounded-sm"
+                    >
                       Log out
                     </DropdownMenuItem>
                   </DropdownMenuGroup>

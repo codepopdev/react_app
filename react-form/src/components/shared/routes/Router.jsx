@@ -7,13 +7,34 @@ import Category from "@/components/pages/products/Category";
 import Products from "@/components/pages/products/Products";
 import Stoked from "@/components/pages/products/Stoked";
 import { createBrowserRouter } from "react-router";
+import ProtectedRoute from "./ProtectedRoute";
+import PublicRoute from "./PublicRoute";
+import Login from "@/components/auth/signin/Login";
 const router = createBrowserRouter([
   {
+    element: <PublicRoute />,
+    children: [
+      {
+        path: "/",
+        element: <Login />,
+      },
+      {
+        path: "/login",
+        element: <Login />,
+      },
+    ],
+  },
+
+  {
     path: "/",
-    element: <MasterLayout />,
+    element: <ProtectedRoute />,
     children: [
       {
         index: true,
+        element: <Dashboard />,
+      },
+      {
+        path: "/dashboard",
         element: <Dashboard />,
       },
       {
